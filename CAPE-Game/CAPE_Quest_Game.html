@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAPE Quest - Team Challenge</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --edwards-red: #C8102E;
+            --edwards-red-dark: #9A0C24;
+            --bg-dark: #0D1117;
+            --bg-card: #161B22;
+            --bg-elevated: #21262D;
+            --text-primary: #F0F6FC;
+            --text-secondary: #8B949E;
+            --accent-cyan: #58A6FF;
+            --accent-green: #3FB950;
+            --accent-yellow: #D29922;
+            --accent-purple: #A371F7;
+            --pillar-1: #C8102E;
+            --pillar-2: #A371F7;
+            --pillar-3: #58A6FF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Background pattern */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(200, 16, 46, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(88, 166, 255, 0.06) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 30px 0;
+        }
+
+        .logo {
+            font-family: 'Space Mono', monospace;
+            font-size: 3rem;
+            font-weight: 700;
+            letter-spacing: -2px;
+            background: linear-gradient(135deg, var(--edwards-red), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        /* Screens */
+        .screen {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Setup Screen */
+        .setup-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+            margin: 30px 0;
+        }
+
+        .team-input-card {
+            background: var(--bg-card);
+            border: 1px solid var(--bg-elevated);
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .team-input-card:hover {
+            border-color: var(--edwards-red);
+            transform: translateY(-2px);
+        }
+
+        .team-input-card label {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .team-input-card input {
+            width: 100%;
+            background: var(--bg-elevated);
+            border: none;
+            border-radius: 8px;
+            padding: 14px 16px;
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .team-input-card input:focus {
+            outline: 2px solid var(--edwards-red);
+        }
+
+        .team-input-card input::placeholder {
+            color: var(--text-secondary);
+            opacity: 0.5;
+        }
+
+        .team-color {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+        }
+
+        /* Buttons */
+        .btn {
+            background: var(--edwards-red);
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Outfit', sans-serif;
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .btn:hover {
+            background: var(--edwards-red-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(200, 16, 46, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--bg-elevated);
+            border: 1px solid var(--text-secondary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-card);
+            border-color: var(--text-primary);
+            box-shadow: none;
+        }
+
+        .btn-correct {
+            background: var(--accent-green);
+        }
+
+        .btn-correct:hover {
+            background: #2ea043;
+            box-shadow: 0 8px 24px rgba(63, 185, 80, 0.3);
+        }
+
+        .btn-small {
+            padding: 10px 20px;
+            font-size: 0.9rem;
+        }
+
+        .center-btn {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 30px;
+        }
+
+        /* Game Board */
+        .game-layout {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        /* Funnel Visualization */
+        .funnel-container {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid var(--bg-elevated);
+        }
+
+        .funnel-title {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .funnel {
+            position: relative;
+            height: 500px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .funnel-stage {
+            flex: 1;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .funnel-stage-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: rgba(255,255,255,0.9);
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+            z-index: 2;
+        }
+
+        .funnel-stage.stage-win {
+            background: linear-gradient(135deg, var(--accent-green), #2ea043);
+        }
+
+        .funnel-stage.stage-p3 {
+            background: linear-gradient(135deg, var(--pillar-3), #4285f4);
+        }
+
+        .funnel-stage.stage-p2 {
+            background: linear-gradient(135deg, var(--pillar-2), #8b5cf6);
+        }
+
+        .funnel-stage.stage-p1 {
+            background: linear-gradient(135deg, var(--pillar-1), var(--edwards-red-dark));
+        }
+
+        .funnel-stage.stage-start {
+            background: var(--bg-elevated);
+        }
+
+        .team-markers {
+            position: absolute;
+            right: 8px;
+            display: flex;
+            gap: 4px;
+            z-index: 3;
+        }
+
+        .team-marker {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: white;
+            border: 2px solid white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* Question Panel */
+        .question-panel {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 30px;
+            border: 1px solid var(--bg-elevated);
+        }
+
+        .round-indicator {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--bg-elevated);
+        }
+
+        .round-badge {
+            background: var(--edwards-red);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .round-name {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+        }
+
+        .question-number {
+            font-family: 'Space Mono', monospace;
+            color: var(--accent-cyan);
+        }
+
+        .question-text {
+            font-size: 1.6rem;
+            line-height: 1.5;
+            margin-bottom: 30px;
+            font-weight: 400;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .option-btn {
+            background: var(--bg-elevated);
+            border: 2px solid transparent;
+            border-radius: 10px;
+            padding: 18px 20px;
+            text-align: left;
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .option-btn:hover {
+            border-color: var(--accent-cyan);
+            background: rgba(88, 166, 255, 0.1);
+        }
+
+        .option-btn.correct {
+            border-color: var(--accent-green);
+            background: rgba(63, 185, 80, 0.2);
+        }
+
+        .option-btn.incorrect {
+            border-color: var(--edwards-red);
+            background: rgba(200, 16, 46, 0.2);
+        }
+
+        .option-letter {
+            display: inline-block;
+            width: 28px;
+            height: 28px;
+            background: var(--bg-card);
+            border-radius: 6px;
+            text-align: center;
+            line-height: 28px;
+            margin-right: 12px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Team Answer Section */
+        .team-answers {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 10px;
+            margin-top: 24px;
+            padding-top: 24px;
+            border-top: 1px solid var(--bg-elevated);
+        }
+
+        .team-answer-btn {
+            background: var(--bg-elevated);
+            border: 2px solid var(--bg-elevated);
+            border-radius: 10px;
+            padding: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+
+        .team-answer-btn:hover {
+            border-color: var(--accent-green);
+        }
+
+        .team-answer-btn.awarded {
+            border-color: var(--accent-green);
+            background: rgba(63, 185, 80, 0.2);
+        }
+
+        .team-answer-btn .team-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 4px;
+        }
+
+        .team-answer-btn .team-score {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        /* Timer */
+        .timer-bar {
+            height: 6px;
+            background: var(--bg-elevated);
+            border-radius: 3px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .timer-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-green), var(--accent-yellow), var(--edwards-red));
+            border-radius: 3px;
+            transition: width 1s linear;
+        }
+
+        /* Results Screen */
+        .results-container {
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        .winner-announcement {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .winner-name {
+            font-size: 4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-green), var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 40px;
+        }
+
+        .final-scores {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .final-score-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 24px;
+            border: 2px solid var(--bg-elevated);
+            transition: all 0.3s ease;
+        }
+
+        .final-score-card.winner {
+            border-color: var(--accent-green);
+            background: rgba(63, 185, 80, 0.1);
+        }
+
+        .final-score-card .position {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .final-score-card.winner .position {
+            color: var(--accent-green);
+        }
+
+        .final-score-card .team-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .final-score-card .score {
+            font-family: 'Space Mono', monospace;
+            font-size: 1.1rem;
+            color: var(--accent-cyan);
+        }
+
+        /* Host Controls */
+        .host-controls {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        /* Pillar Info Cards */
+        .pillars-legend {
+            display: flex;
+            gap: 8px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .pillar-chip {
+            font-size: 0.7rem;
+            padding: 6px 10px;
+            border-radius: 4px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .pillar-chip.p1 { background: rgba(200, 16, 46, 0.3); color: #ff6b7a; }
+        .pillar-chip.p2 { background: rgba(163, 113, 247, 0.3); color: #c4a5ff; }
+        .pillar-chip.p3 { background: rgba(88, 166, 255, 0.3); color: #79c0ff; }
+
+        /* Animations */
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        @keyframes correctFlash {
+            0% { background: rgba(63, 185, 80, 0.5); }
+            100% { background: transparent; }
+        }
+
+        .score-pop {
+            animation: pulse 0.4s ease;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .game-layout {
+                grid-template-columns: 1fr;
+            }
+            
+            .funnel {
+                height: 300px;
+            }
+            
+            .question-text {
+                font-size: 1.3rem;
+            }
+            
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Instructions Modal */
+        .instructions-box {
+            background: var(--bg-elevated);
+            border-radius: 12px;
+            padding: 24px;
+            margin: 20px 0;
+            border-left: 4px solid var(--edwards-red);
+        }
+
+        .instructions-box h3 {
+            color: var(--edwards-red);
+            margin-bottom: 12px;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .instructions-box ul {
+            list-style: none;
+            color: var(--text-secondary);
+        }
+
+        .instructions-box li {
+            padding: 6px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .instructions-box li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--edwards-red);
+        }
+
+        /* CAPE definition card */
+        .cape-definition {
+            background: linear-gradient(135deg, var(--bg-card), var(--bg-elevated));
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+            border: 1px solid var(--bg-elevated);
+        }
+
+        .cape-letters {
+            display: flex;
+            justify-content: center;
+            gap: 4px;
+            margin-bottom: 12px;
+        }
+
+        .cape-letter {
+            font-family: 'Space Mono', monospace;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--edwards-red);
+        }
+
+        .cape-meaning {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">CAPE QUEST</div>
+            <div class="subtitle">Team Challenge</div>
+        </header>
+
+        <!-- Setup Screen -->
+        <div id="setup-screen" class="screen active">
+            <div class="cape-definition">
+                <div class="cape-letters">
+                    <span class="cape-letter">C</span>
+                    <span class="cape-letter">A</span>
+                    <span class="cape-letter">P</span>
+                    <span class="cape-letter">E</span>
+                </div>
+                <div class="cape-meaning">Competitive Account Planning & Execution</div>
+            </div>
+
+            <div class="instructions-box">
+                <h3>How to Play</h3>
+                <ul>
+                    <li>4 rounds of questions about CAPE - what it is, why it works, and what's in it for the team</li>
+                    <li>Teams discuss and give their answer verbally to the host</li>
+                    <li>Host clicks the team button to award points for correct answers</li>
+                    <li>Points advance teams up the funnel - first to the top wins!</li>
+                    <li>~15 minutes total game time</li>
+                </ul>
+            </div>
+
+            <h2 style="margin: 30px 0 20px; font-size: 1.2rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 2px;">Enter Team Names</h2>
+            
+            <div class="setup-grid">
+                <div class="team-input-card">
+                    <label><span class="team-color" style="background: #FF6B6B;"></span>Team 1</label>
+                    <input type="text" id="team1" placeholder="Enter team name..." value="Team Alpha">
+                </div>
+                <div class="team-input-card">
+                    <label><span class="team-color" style="background: #4ECDC4;"></span>Team 2</label>
+                    <input type="text" id="team2" placeholder="Enter team name..." value="Team Beta">
+                </div>
+                <div class="team-input-card">
+                    <label><span class="team-color" style="background: #FFE66D;"></span>Team 3</label>
+                    <input type="text" id="team3" placeholder="Enter team name..." value="Team Gamma">
+                </div>
+                <div class="team-input-card">
+                    <label><span class="team-color" style="background: #A66CFF;"></span>Team 4</label>
+                    <input type="text" id="team4" placeholder="Enter team name..." value="Team Delta">
+                </div>
+                <div class="team-input-card">
+                    <label><span class="team-color" style="background: #6BCB77;"></span>Team 5 (optional)</label>
+                    <input type="text" id="team5" placeholder="Leave blank to skip...">
+                </div>
+                <div class="team-input-card">
+                    <label><span class="team-color" style="background: #FF922B;"></span>Team 6 (optional)</label>
+                    <input type="text" id="team6" placeholder="Leave blank to skip...">
+                </div>
+            </div>
+
+            <div class="center-btn">
+                <button class="btn" onclick="startGame()">Start Game</button>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen">
+            <div class="game-layout">
+                <!-- Funnel -->
+                <div class="funnel-container">
+                    <div class="funnel-title">Team Progress</div>
+                    <div class="funnel">
+                        <div class="funnel-stage stage-win" data-stage="5">
+                            <span class="funnel-stage-label">🏆 CAPE Master</span>
+                            <div class="team-markers" id="markers-5"></div>
+                        </div>
+                        <div class="funnel-stage stage-p3" data-stage="4">
+                            <span class="funnel-stage-label">P3: Support & Improve</span>
+                            <div class="team-markers" id="markers-4"></div>
+                        </div>
+                        <div class="funnel-stage stage-p2" data-stage="3">
+                            <span class="funnel-stage-label">P2: Tailored Toolkit</span>
+                            <div class="team-markers" id="markers-3"></div>
+                        </div>
+                        <div class="funnel-stage stage-p1" data-stage="2">
+                            <span class="funnel-stage-label">P1: Foundation</span>
+                            <div class="team-markers" id="markers-2"></div>
+                        </div>
+                        <div class="funnel-stage stage-start" data-stage="1">
+                            <span class="funnel-stage-label">Start</span>
+                            <div class="team-markers" id="markers-1"></div>
+                        </div>
+                    </div>
+                    <div class="pillars-legend">
+                        <span class="pillar-chip p1">Foundation</span>
+                        <span class="pillar-chip p2">Toolkit</span>
+                        <span class="pillar-chip p3">Support</span>
+                    </div>
+                </div>
+
+                <!-- Question Panel -->
+                <div class="question-panel">
+                    <div class="timer-bar">
+                        <div class="timer-fill" id="timer-fill" style="width: 100%"></div>
+                    </div>
+                    
+                    <div class="round-indicator">
+                        <span class="round-badge" id="round-badge">Round 1</span>
+                        <span class="round-name" id="round-name">Foundation</span>
+                        <span class="question-number" id="question-number">Q1 of 4</span>
+                    </div>
+
+                    <div class="question-text" id="question-text">
+                        Loading question...
+                    </div>
+
+                    <div class="options-grid" id="options-grid">
+                        <!-- Options populated by JS -->
+                    </div>
+
+                    <div style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 12px;">
+                        Click a team to award points for correct answer:
+                    </div>
+
+                    <div class="team-answers" id="team-answers">
+                        <!-- Team buttons populated by JS -->
+                    </div>
+
+                    <div class="host-controls">
+                        <button class="btn btn-secondary btn-small" onclick="showAnswer()">Reveal Answer</button>
+                        <button class="btn btn-small" onclick="nextQuestion()">Next Question →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="results-screen" class="screen">
+            <div class="results-container">
+                <div class="winner-announcement">The Winner Is</div>
+                <div class="winner-name" id="winner-name">Team Name</div>
+                
+                <div class="final-scores" id="final-scores">
+                    <!-- Populated by JS -->
+                </div>
+
+                <div class="center-btn" style="margin-top: 40px;">
+                    <button class="btn btn-secondary" onclick="resetGame()">Play Again</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Game State
+        let teams = [];
+        let teamColors = ['#FF6B6B', '#4ECDC4', '#FFE66D', '#A66CFF', '#6BCB77', '#FF922B'];
+        let currentRound = 0;
+        let currentQuestion = 0;
+        let scores = {};
+
+        // Questions organized by round
+        const rounds = [
+            {
+                name: "Foundation",
+                roundTitle: "Round 1: What is CAPE?",
+                questions: [
+                    {
+                        q: "What does CAPE stand for?",
+                        options: [
+                            "Customer Account Planning Excellence",
+                            "Competitive Account Planning & Execution",
+                            "Clinical Account Partnership Engagement",
+                            "Comprehensive Account Performance Evaluation"
+                        ],
+                        correct: 1,
+                        points: 1
+                    },
+                    {
+                        q: "CAPE ensures the skills and competencies exist in the team for what purpose?",
+                        options: [
+                            "Clinical case support delivery",
+                            "Customer-centric account planning and execution",
+                            "Competitive pricing strategies",
+                            "Product demonstration excellence"
+                        ],
+                        correct: 1,
+                        points: 1
+                    },
+                    {
+                        q: "What is the central planning instrument that CAPE coalesces around?",
+                        options: [
+                            "CRM Database",
+                            "Sales Funnel Opportunity Tool",
+                            "Territory Map",
+                            "Annual Business Plan"
+                        ],
+                        correct: 1,
+                        points: 1
+                    },
+                    {
+                        q: "Which approach drives CAPE to success?",
+                        options: [
+                            "Individual territory ownership",
+                            "POD ownership approach",
+                            "Regional management control",
+                            "Central marketing direction"
+                        ],
+                        correct: 1,
+                        points: 1
+                    }
+                ]
+            },
+            {
+                name: "Components",
+                roundTitle: "Round 2: The Three Pillars",
+                questions: [
+                    {
+                        q: "What is Pillar 1 (Foundation) focused on?",
+                        options: [
+                            "Developing marketing materials",
+                            "Establishing the Opportunity Funnel — POD Owned",
+                            "Creating clinical protocols",
+                            "Building HCP relationships"
+                        ],
+                        correct: 1,
+                        points: 2
+                    },
+                    {
+                        q: "Pillar 2 is called 'Tailored Toolkit'. What does it do?",
+                        options: [
+                            "Provides standard corporate presentations",
+                            "Reconfigures 1-size-fits-all to opportunity-specific tools",
+                            "Delivers generic sales training",
+                            "Creates regional marketing campaigns"
+                        ],
+                        correct: 1,
+                        points: 2
+                    },
+                    {
+                        q: "What is the focus of Pillar 3: Support & Improve?",
+                        options: [
+                            "Data Driven / Execute / Improve / Recycle",
+                            "Annual performance reviews",
+                            "Budget allocation",
+                            "Product launches"
+                        ],
+                        correct: 0,
+                        points: 2
+                    },
+                    {
+                        q: "What coaching methodology do SRMs use within CAPE?",
+                        options: [
+                            "SMART / RAPID",
+                            "FIRE / GROW",
+                            "SWOT / PEST",
+                            "SPIN / MEDDIC"
+                        ],
+                        correct: 1,
+                        points: 2
+                    }
+                ]
+            },
+            {
+                name: "Who Benefits?",
+                roundTitle: "Round 3: What's In It For Me?",
+                questions: [
+                    {
+                        q: "Which benefit is specifically for Territory Managers?",
+                        options: [
+                            "Forecast accuracy improvements",
+                            "Strategic clarity, prioritisation, and predictable pipeline",
+                            "Impact beyond case support recognition",
+                            "Scalable excellence within the team"
+                        ],
+                        correct: 1,
+                        points: 2
+                    },
+                    {
+                        q: "For Field Clinical Specialists, CAPE delivers 'true partnership within POD'. What else does it enhance?",
+                        options: [
+                            "Territory boundaries",
+                            "Clinical credibility",
+                            "Commission structure",
+                            "Travel schedule"
+                        ],
+                        correct: 1,
+                        points: 2
+                    },
+                    {
+                        q: "SRMs become 'coach not inspector' through CAPE. What else do they gain?",
+                        options: [
+                            "More administrative tasks",
+                            "Ability to recognise team talent, wins and best practice",
+                            "Reduced team interactions",
+                            "Centralised decision making"
+                        ],
+                        correct: 1,
+                        points: 2
+                    },
+                    {
+                        q: "TMs gain 'confidence in sales calls and activities'. This comes from knowing:",
+                        options: [
+                            "The price, the discount, the margin",
+                            "The who, the what, and the why",
+                            "The product, the competitor, the market",
+                            "The target, the quota, the bonus"
+                        ],
+                        correct: 1,
+                        points: 2
+                    }
+                ]
+            },
+            {
+                name: "Connect the Dots",
+                roundTitle: "Round 4: Putting It Together",
+                questions: [
+                    {
+                        q: "How is CAPE success measured?",
+                        options: [
+                            "Annual sales targets only",
+                            "SMART KPIs and opportunity funnel progression",
+                            "Customer satisfaction surveys",
+                            "Number of calls made"
+                        ],
+                        correct: 1,
+                        points: 3
+                    },
+                    {
+                        q: "Beyond the POD team, who provides additional support within CAPE?",
+                        options: [
+                            "External consultants only",
+                            "Wider team from UKI and EU (David, Lasha, Marketing, T&D)",
+                            "Global headquarters only",
+                            "Regional distributors"
+                        ],
+                        correct: 1,
+                        points: 3
+                    },
+                    {
+                        q: "What makes FCS impact 'beyond case support' visible through CAPE?",
+                        options: [
+                            "Separate KPI tracking",
+                            "Recognition through the programme structure",
+                            "Additional reporting requirements",
+                            "Extended working hours"
+                        ],
+                        correct: 1,
+                        points: 3
+                    },
+                    {
+                        q: "CAPE enables TMs to gain recognition through:",
+                        options: [
+                            "Longest tenure in role",
+                            "Developing and sharing best practice",
+                            "Highest call volume",
+                            "Most product demonstrations"
+                        ],
+                        correct: 1,
+                        points: 3
+                    }
+                ]
+            }
+        ];
+
+        // Initialize game
+        function startGame() {
+            teams = [];
+            scores = {};
+            
+            for (let i = 1; i <= 6; i++) {
+                const name = document.getElementById(`team${i}`).value.trim();
+                if (name) {
+                    teams.push({ name, color: teamColors[i-1] });
+                    scores[name] = 0;
+                }
+            }
+
+            if (teams.length < 2) {
+                alert('Please enter at least 2 team names');
+                return;
+            }
+
+            currentRound = 0;
+            currentQuestion = 0;
+
+            document.getElementById('setup-screen').classList.remove('active');
+            document.getElementById('game-screen').classList.add('active');
+
+            renderTeamButtons();
+            updateMarkers();
+            showQuestion();
+        }
+
+        function renderTeamButtons() {
+            const container = document.getElementById('team-answers');
+            container.innerHTML = teams.map((team, i) => `
+                <button class="team-answer-btn" onclick="awardPoints(${i})" data-team="${i}">
+                    <div class="team-name" style="color: ${team.color}">${team.name}</div>
+                    <div class="team-score">${scores[team.name]} pts</div>
+                </button>
+            `).join('');
+        }
+
+        function updateMarkers() {
+            // Clear all markers
+            for (let i = 1; i <= 5; i++) {
+                document.getElementById(`markers-${i}`).innerHTML = '';
+            }
+
+            // Place markers based on score
+            teams.forEach((team, idx) => {
+                const score = scores[team.name];
+                let stage = 1; // Start
+                if (score >= 20) stage = 5; // Winner
+                else if (score >= 14) stage = 4; // P3
+                else if (score >= 8) stage = 3; // P2
+                else if (score >= 3) stage = 2; // P1
+
+                const marker = document.createElement('div');
+                marker.className = 'team-marker';
+                marker.style.background = team.color;
+                marker.textContent = team.name.charAt(0);
+                marker.title = `${team.name}: ${score} pts`;
+                
+                document.getElementById(`markers-${stage}`).appendChild(marker);
+            });
+        }
+
+        function showQuestion() {
+            const round = rounds[currentRound];
+            const question = round.questions[currentQuestion];
+
+            document.getElementById('round-badge').textContent = `Round ${currentRound + 1}`;
+            document.getElementById('round-name').textContent = round.name;
+            document.getElementById('question-number').textContent = 
+                `Q${currentQuestion + 1} of ${round.questions.length}`;
+            document.getElementById('question-text').textContent = question.q;
+
+            const optionsGrid = document.getElementById('options-grid');
+            const letters = ['A', 'B', 'C', 'D'];
+            optionsGrid.innerHTML = question.options.map((opt, i) => `
+                <button class="option-btn" data-index="${i}">
+                    <span class="option-letter">${letters[i]}</span>${opt}
+                </button>
+            `).join('');
+
+            // Reset team button states
+            document.querySelectorAll('.team-answer-btn').forEach(btn => {
+                btn.classList.remove('awarded');
+            });
+
+            // Reset timer
+            document.getElementById('timer-fill').style.width = '100%';
+            startTimer();
+        }
+
+        let timerInterval;
+        function startTimer() {
+            clearInterval(timerInterval);
+            let width = 100;
+            const duration = 30; // seconds
+            const step = 100 / duration;
+            
+            timerInterval = setInterval(() => {
+                width -= step;
+                if (width <= 0) {
+                    width = 0;
+                    clearInterval(timerInterval);
+                }
+                document.getElementById('timer-fill').style.width = width + '%';
+            }, 1000);
+        }
+
+        function showAnswer() {
+            const round = rounds[currentRound];
+            const question = round.questions[currentQuestion];
+            
+            document.querySelectorAll('.option-btn').forEach((btn, i) => {
+                if (i === question.correct) {
+                    btn.classList.add('correct');
+                } else {
+                    btn.classList.add('incorrect');
+                }
+            });
+        }
+
+        function awardPoints(teamIndex) {
+            const team = teams[teamIndex];
+            const round = rounds[currentRound];
+            const question = round.questions[currentQuestion];
+            
+            scores[team.name] += question.points;
+            
+            // Update button
+            const btn = document.querySelector(`[data-team="${teamIndex}"]`);
+            btn.classList.add('awarded');
+            btn.querySelector('.team-score').textContent = scores[team.name] + ' pts';
+            
+            // Animate marker
+            updateMarkers();
+        }
+
+        function nextQuestion() {
+            clearInterval(timerInterval);
+            
+            currentQuestion++;
+            
+            if (currentQuestion >= rounds[currentRound].questions.length) {
+                currentQuestion = 0;
+                currentRound++;
+                
+                if (currentRound >= rounds.length) {
+                    endGame();
+                    return;
+                }
+            }
+            
+            showQuestion();
+        }
+
+        function endGame() {
+            document.getElementById('game-screen').classList.remove('active');
+            document.getElementById('results-screen').classList.add('active');
+
+            // Sort teams by score
+            const sorted = [...teams].sort((a, b) => scores[b.name] - scores[a.name]);
+            
+            document.getElementById('winner-name').textContent = sorted[0].name;
+            document.getElementById('winner-name').style.background = 
+                `linear-gradient(135deg, ${sorted[0].color}, var(--accent-cyan))`;
+
+            const positions = ['🥇', '🥈', '🥉', '4th', '5th', '6th'];
+            document.getElementById('final-scores').innerHTML = sorted.map((team, i) => `
+                <div class="final-score-card ${i === 0 ? 'winner' : ''}">
+                    <div class="position">${positions[i]}</div>
+                    <div class="team-name" style="color: ${team.color}">${team.name}</div>
+                    <div class="score">${scores[team.name]} points</div>
+                </div>
+            `).join('');
+        }
+
+        function resetGame() {
+            document.getElementById('results-screen').classList.remove('active');
+            document.getElementById('setup-screen').classList.add('active');
+        }
+    </script>
+</body>
+</html>
